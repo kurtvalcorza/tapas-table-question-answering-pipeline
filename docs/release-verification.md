@@ -79,8 +79,8 @@ Before changing the registry status from `Candidate` to `Release-grade`:
    `TRAINABLE_LAYERS = 2`);
 4. verify that Section 1 reports `NOTEBOOK_SOURCE.repository_revision` equal to the revision recorded in
    `metadata.dimer.generated_from` and that the installed core package versions equal the inline `PINS`
-   (= `pyproject.toml`): `torch==2.14.0`, `transformers==4.57.6`, `tokenizers==0.22.2`, `safetensors==0.8.0`,
-   `numpy==2.5.3`, `pandas==3.0.5`, `pyarrow==25.0.1`, `huggingface-hub==0.36.2` (an interpreter restart after the
+   (= `pyproject.toml`): `torch==2.14.0`, `transformers==5.20.2`, `tokenizers==0.23.3`, `safetensors==0.8.0`,
+   `numpy==2.5.3`, `pandas==3.0.5`, `pyarrow==25.0.1`, `huggingface-hub==1.32.0` (an interpreter restart after the
    install is expected where the runtime's preinstalled torch, numpy or pandas differ from the pins);
 5. verify every default-path stage completes:
    - pinned runtime installed from the inline `PINS` with no GitHub access;

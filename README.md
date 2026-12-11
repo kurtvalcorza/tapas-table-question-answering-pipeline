@@ -81,7 +81,7 @@ pipe = TAPASTableQAPipeline.from_pretrained(device="cpu")
 print(pipe.answer({"City": ["Manila", "Cebu"], "Region": ["NCR", "Region VII"]}, "Which city is in Region VII?")["cells"])
 ```
 
-Runtime note: the `TapasTokenizer` in `transformers==4.57.6` predates `pandas==3.0.5` (pyarrow-backed string columns reject its `Cell` objects, and positional `row[col_index]` on a `Series` was removed); the loader builds the frame with `dtype=object` through a `DataFrame` subclass whose `iterrows()` yields position-indexed rows. No tokenizer code is modified.
+Runtime note: the `TapasTokenizer` in `transformers` 4.57.6 failed under `pandas==3.0.5` (string columns rejected its `Cell` objects, and positional `row[col_index]` on a `Series` was removed). The pinned `transformers==5.20.2` no longer needs help there (checked with `pandas==3.0.5`: a plain `DataFrame` gives the same encoding), but the loader keeps its workaround: it builds the frame with `dtype=object` through a `DataFrame` subclass whose `iterrows()` yields position-indexed rows. No tokenizer code is modified.
 
 ## Tutorials
 
