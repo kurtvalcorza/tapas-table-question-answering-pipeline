@@ -479,9 +479,10 @@ class TAPASTableQAPipeline:
             param.requires_grad_(False)
 
         class _PositionalRows(pd.DataFrame):
-            """transformers 4.57.6's TapasTokenizer reads each ``iterrows()`` row by integer position
+            """transformers 4.57.6's TapasTokenizer read each ``iterrows()`` row by integer position
             (``row[col_index]``), which pandas 3 no longer accepts on a str-labelled Series; rows are yielded
-            re-indexed by position so the tokenizer's numeric-value annotation runs unchanged."""
+            re-indexed by position so its numeric-value annotation runs. The pinned 5.20.2 tokenizer reads rows
+            with ``iloc`` and does not need this; it is kept, and the encoding is the same either way."""
 
             @property
             def _constructor(self):
@@ -492,7 +493,8 @@ class TAPASTableQAPipeline:
                     yield index, row.reset_index(drop=True)
 
         def runner(columns: list[str], rows: list[list[str]], query: str) -> dict[str, Any]:
-            # dtype=object: pandas 3's default pyarrow str dtype cannot hold the tokenizer's Cell objects
+            # dtype=object: under transformers 4.57.6, pandas 3's default str dtype could not hold the tokenizer's
+            # Cell objects (5.20.2 no longer needs it)
             frame = _PositionalRows(rows, columns=columns, dtype=object)
             encoded = tokenizer(
                 table=frame, queries=[query], truncation="drop_rows_to_fit", max_length=MAX_TOKENS,
